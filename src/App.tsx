@@ -5,6 +5,8 @@ import ReactMarkdown from 'react-markdown'
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 
+const API_URL = 'https://7zivre364lzysacv4udjvvdkuy0peqhv.lambda-url.eu-central-1.on.aws'
+
 export interface Prompt {
   name: string;
   id: string;
@@ -134,7 +136,7 @@ function App() {
     const fetchPrompts = async () => {
       try {
         const token = await getToken();
-        const response = await fetch('https://quypw3y73os462q7s5nh5kxh5q0rejdo.lambda-url.us-east-1.on.aws/prompts', {
+        const response = await fetch(`${API_URL}/prompts`, {
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
@@ -393,7 +395,7 @@ function ChatView({ getToken, prompts, activePromptId: activePromptIdProp }: { g
     const fetchHistory = async () => {
       try {
         const token = await getToken();
-        const response = await fetch(`https://quypw3y73os462q7s5nh5kxh5q0rejdo.lambda-url.us-east-1.on.aws/conversations/${conversationIdFromLocation}`, {
+        const response = await fetch(`${API_URL}/conversations/${conversationIdFromLocation}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -433,7 +435,7 @@ function ChatView({ getToken, prompts, activePromptId: activePromptIdProp }: { g
 
       try {
         const token = await getToken();
-        const response = await fetch(`https://quypw3y73os462q7s5nh5kxh5q0rejdo.lambda-url.us-east-1.on.aws/ask/${activePromptId}?${params.toString()}`, {
+        const response = await fetch(`${API_URL}/ask/${activePromptId}?${params.toString()}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'text/plain',
@@ -631,7 +633,7 @@ function SearchView({ getToken, prompts }: { getToken: any, prompts: Prompt[] })
     const fetchConversations = async () => {
       try {
         const token = await getToken();
-        const response = await fetch('https://quypw3y73os462q7s5nh5kxh5q0rejdo.lambda-url.us-east-1.on.aws/conversations', {
+        const response = await fetch(`${API_URL}/conversations`, {
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
