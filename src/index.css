@@ -1,0 +1,23 @@
+
+/* Shared by streaming replies and conversation history. */
+.prose pre {
+  margin-block: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 4;
+  border-radius: 0.75rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose :not(pre) > code {
+  padding: 0.12em 0.32em;
+  border-radius: 0.3em;
+  background: #e2e8f0;
+  color: #1e293b;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
