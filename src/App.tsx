@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import './App.css'
 import { Show, SignIn, SignInButton, SignUpButton, UserButton, useAuth } from '@clerk/react'
-import ReactMarkdown from 'react-markdown'
+import AiMarkdown from './AiMarkdown'
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 
@@ -577,7 +577,7 @@ function ChatView({ getToken, prompts, activePromptId: activePromptIdProp }: { g
                 key={index}
                 className={`max-w-[85%] px-4 py-2 ${msg.role === 'user' ? 'self-end bg-slate-200 text-slate-800 rounded-2xl' : 'self-start bg-transparent text-slate-900'}`}
               >
-                {msg.role === 'user' ? <p className="leading-relaxed">{msg.text}</p> : <div className="leading-relaxed prose prose-slate max-w-none text-slate-900"><ReactMarkdown>{msg.text}</ReactMarkdown></div>}
+                {msg.role === 'user' ? <p className="leading-relaxed">{msg.text}</p> : <div className="leading-relaxed prose prose-slate max-w-none text-slate-900"><AiMarkdown>{msg.text}</AiMarkdown></div>}
               </article>
             ))}
             {isThinking && !currentStreamingAiText && (
@@ -587,7 +587,7 @@ function ChatView({ getToken, prompts, activePromptId: activePromptIdProp }: { g
             )}
             {currentStreamingAiText && (
               <article className="max-w-[85%] px-4 py-2 self-start bg-transparent text-slate-900">
-                <div className="leading-relaxed prose prose-slate max-w-none text-slate-900"><ReactMarkdown>{currentStreamingAiText}</ReactMarkdown></div>
+                <div className="leading-relaxed prose prose-slate max-w-none text-slate-900"><AiMarkdown>{currentStreamingAiText}</AiMarkdown></div>
               </article>
             )}
           </div>
