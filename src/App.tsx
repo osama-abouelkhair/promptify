@@ -239,7 +239,9 @@ function App() {
       >
         <div className={`sticky top-0 z-10 shrink-0 bg-slate-700 transition-shadow ${isSidebarScrolled ? 'shadow-sm' : 'shadow-none'}`}>
           <div className="flex items-center justify-between p-6 border-b border-slate-600">
-            <span className="text-2xl font-bold tracking-tight">App</span>
+            <span className="whitespace-nowrap text-2xl font-bold tracking-[-0.045em] text-white">
+              Promptify<span className="font-medium text-teal-200">.Now</span>
+            </span>
             <button onClick={() => setIsSidebarOpen(false)} className="md:hidden p-2 text-slate-300 hover:text-white" aria-label="Close Sidebar">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
