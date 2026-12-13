@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import './App.css'
 import { Show, SignIn, SignInButton, SignUpButton, UserButton, useAuth } from '@clerk/react'
 import AiMarkdown from './AiMarkdown'
+import { groupPrompts } from './promptGroups'
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 
@@ -10,6 +11,7 @@ const API_URL = 'https://7zivre364lzysacv4udjvvdkuy0peqhv.lambda-url.eu-central-
 export interface Prompt {
   name: string;
   id: string;
+  category?: string | null;
 }
 
 export interface ConversationItem {
@@ -52,6 +54,7 @@ export const getPromptForConversation = (
   if (directPrompt && typeof directPrompt === 'string') {
     const found = prompts.find(p =>
       p.id === directPrompt ||
+      directPrompt.startsWith(p.id.split('_', 1)[0] + '_') ||
       slugify(p.name) === slugify(directPrompt) ||
       p.name.toLowerCase() === directPrompt.toLowerCase()
     );
@@ -274,28 +277,27 @@ function App() {
             </Link>
           </div>
         </div>
-        <nav className="shrink-0">
-          <div className="px-8 pt-4 pb-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">Prompts</div>
-          <div className="px-4 pb-4 space-y-2">
-            {Array.isArray(prompts) && prompts.map((prompt) => {
-            const slug = slugify(prompt.name);
-            const isPromptActive = !isSearchView && activePromptId === prompt.id;
-            return (
-              <Link
-                key={prompt.id}
-                to={`/prompts/${encodeURIComponent(slug)}`}
-                state={{ view: 'chat', promptId: prompt.id }}
-                onClick={() => setIsSidebarOpen(false)}
-                className={`w-full flex items-center gap-3 px-4 py-2 rounded-md font-medium transition-colors text-left ${isPromptActive ? 'bg-slate-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-600'} `}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-                {prompt.name.replace(/-/g, ' ')}
-              </Link>
-            )
-            })}
-          </div>
+        <nav aria-label="Prompts" className="shrink-0 space-y-5 px-4 py-4">
+          {groupPrompts(prompts).map(group => (
+            <section key={group.title}>
+              <h2 className="px-4 pb-1 text-xs font-semibold tracking-wide text-slate-300">{group.title}</h2>
+              {group.prompts.map(prompt => {
+                const isPromptActive = !isSearchView && activePromptId === prompt.id;
+                return (
+                  <Link
+                    key={prompt.id}
+                    to={`/prompts/${encodeURIComponent(slugify(prompt.name))}`}
+                    state={{ view: 'chat', promptId: prompt.id }}
+                    onClick={() => setIsSidebarOpen(false)}
+                    aria-current={isPromptActive ? 'page' : undefined}
+                    className={`w-full flex items-center gap-3 px-4 py-2 rounded-md font-medium transition-colors text-left ${isPromptActive ? 'bg-slate-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-600'}`}
+                  >
+                    {prompt.name.replace(/-/g, ' ')}
+                  </Link>
+                )
+              })}
+            </section>
+          ))}
         </nav>
       </aside>
 
@@ -437,7 +439,7 @@ function ChatView({ getToken, prompts, activePromptId: activePromptIdProp }: { g
 
       try {
         const token = await getToken();
-        const response = await fetch(`${API_URL}/ask/${activePromptId}?${params.toString()}`, {
+        const response = await fetch(`${API_URL}/ask/${encodeURIComponent(activePromptId)}?${params.toString()}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'text/plain',
