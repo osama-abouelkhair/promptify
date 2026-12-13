@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import ReactMarkdown, { type ExtraProps } from 'react-markdown'
+import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import type { BundledLanguage, ThemedToken } from 'shiki'
+import { remarkCollapsedTables } from './remarkCollapsedTables'
 
 function CodeBlock({ node }: ExtraProps) {
   const element = node?.children[0]
@@ -56,9 +58,16 @@ function CodeBlock({ node }: ExtraProps) {
   </div>
 }
 
-const components = { pre: CodeBlock }
+const components: Components = {
+  pre: CodeBlock,
+  table: ({ children }) => (
+    <div className="markdown-table-scroll"><table>{children}</table></div>
+  ),
+}
+
+const remarkPlugins = [remarkGfm, remarkCollapsedTables]
 
 export default function AiMarkdown({ children }: { children: string }) {
-  return <ReactMarkdown components={components}>{children}</ReactMarkdown>
+  return <ReactMarkdown remarkPlugins={remarkPlugins} components={components}>{children}</ReactMarkdown>
 }
 
